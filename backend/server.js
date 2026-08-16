@@ -10,13 +10,17 @@ connectDB();
 
 const app = express();
 
- app.use(
+import cors from "cors";
+
+app.use(
   cors({
-    origin: "*",
-    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
+app.options("*", cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {
